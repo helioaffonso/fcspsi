@@ -1,0 +1,166 @@
+/* Paleta suave: tons de areia, sálvia e grafite claro */
+:root {
+  --fundo: #fbfaf7;
+  --fundo-suave: #f3f1ec;
+  --texto: #4a4a48;
+  --texto-claro: #7a7873;
+  --titulo: #3d4a44;
+  --salvia: #8fa597;
+  --salvia-escura: #6f877a;
+  --borda: #e4e0d7;
+  --branco: #ffffff;
+  --raio: 14px;
+  --largura: 1080px;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; scroll-padding-top: 80px; }
+
+body {
+  margin: 0;
+  font-family: "Nunito Sans", system-ui, sans-serif;
+  font-weight: 400;
+  font-size: 1.0625rem;
+  line-height: 1.75;
+  color: var(--texto);
+  background: var(--fundo);
+}
+
+h1, h2, h3 {
+  font-family: "Lora", Georgia, serif;
+  font-weight: 500;
+  color: var(--titulo);
+  line-height: 1.3;
+  margin: 0 0 .75rem;
+}
+h1 { font-size: clamp(1.9rem, 4vw, 2.6rem); }
+h2 { font-size: clamp(1.6rem, 3vw, 2rem); margin-bottom: 1.25rem; }
+h3 { font-size: 1.2rem; }
+
+p { margin: 0 0 1rem; }
+
+a { color: var(--salvia-escura); }
+
+img { max-width: 100%; display: block; }
+
+.container { width: 100%; max-width: var(--largura); margin: 0 auto; padding: 0 1.5rem; }
+.estreito { max-width: 720px; }
+
+/* ---------- Topo ---------- */
+.topo {
+  position: sticky; top: 0; z-index: 10;
+  background: rgba(251, 250, 247, .95);
+  border-bottom: 1px solid var(--borda);
+}
+.topo__inner { display: flex; align-items: center; justify-content: space-between; gap: 1rem; min-height: 68px; flex-wrap: wrap; }
+.marca { font-family: "Lora", serif; font-size: 1.2rem; color: var(--titulo); text-decoration: none; }
+.menu { display: flex; gap: 1.5rem; flex-wrap: wrap; font-size: .95rem; }
+.menu a { color: var(--texto); text-decoration: none; }
+.menu a:hover { color: var(--salvia-escura); }
+.menu__contato {
+  color: var(--salvia-escura) !important; font-weight: 600;
+  border: 1px solid var(--salvia); border-radius: 999px; padding: .15rem .9rem;
+}
+
+/* ---------- Hero ---------- */
+.hero { padding: 4.5rem 0 3.5rem; }
+.hero__inner { display: flex; align-items: center; gap: 3.5rem; }
+.hero__foto {
+  width: 220px; height: 220px; flex-shrink: 0;
+  border-radius: 50%; object-fit: cover; object-position: center top;
+  border: 6px solid var(--branco);
+  box-shadow: 0 0 0 1px var(--borda);
+}
+.hero__rotulo { font-size: .85rem; letter-spacing: .08em; text-transform: uppercase; color: var(--texto-claro); margin-bottom: .5rem; }
+.hero__texto > p:not(.hero__rotulo) { max-width: 560px; font-size: 1.1rem; }
+.hero__acoes { display: flex; align-items: center; gap: 1.5rem; flex-wrap: wrap; margin-top: 1.5rem; }
+
+/* ---------- Botões e links ---------- */
+.botao {
+  display: inline-block; text-decoration: none; text-align: center;
+  background: var(--salvia-escura); color: var(--branco);
+  padding: .7rem 1.6rem; border-radius: 999px; font-weight: 600; font-size: .98rem;
+  border: 1px solid var(--salvia-escura);
+}
+.botao:hover { background: var(--titulo); border-color: var(--titulo); }
+.botao--contorno { background: transparent; color: var(--salvia-escura); }
+.botao--contorno:hover { background: var(--branco); color: var(--titulo); }
+.botao--grande { padding: .9rem 2rem; }
+.link-suave { text-decoration: none; font-weight: 600; font-size: .95rem; }
+.link-suave:hover { text-decoration: underline; }
+
+/* ---------- Faixa de contato ---------- */
+.faixa-contato { background: var(--fundo-suave); border-top: 1px solid var(--borda); border-bottom: 1px solid var(--borda); }
+.faixa-contato__inner { display: grid; grid-template-columns: repeat(3, 1fr); }
+.faixa-contato__item {
+  display: flex; align-items: center; gap: .9rem; padding: 1.4rem 1rem;
+  text-decoration: none; color: var(--texto); font-size: .95rem; line-height: 1.4;
+}
+.faixa-contato__item + .faixa-contato__item { border-left: 1px solid var(--borda); }
+.faixa-contato__item strong { display: block; color: var(--titulo); font-weight: 600; }
+.faixa-contato__item svg { width: 28px; height: 28px; fill: var(--salvia-escura); flex-shrink: 0; }
+.faixa-contato__item:hover strong { color: var(--salvia-escura); }
+
+/* ---------- Seções ---------- */
+.secao { padding: 5rem 0; }
+.secao--suave { background: var(--fundo-suave); }
+.destaque-texto { font-family: "Lora", serif; font-size: 1.2rem; color: var(--titulo); }
+.subtitulo { margin-top: 2.5rem; }
+
+.cartoes { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.25rem; margin: 2.5rem 0 1rem; }
+.cartao { background: var(--branco); border: 1px solid var(--borda); border-radius: var(--raio); padding: 1.5rem; }
+.cartao h3 { font-size: 1.05rem; color: var(--salvia-escura); }
+.cartao p { font-size: .95rem; margin: 0; }
+
+.lista-tags { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: .6rem; }
+.lista-tags li { background: var(--branco); border: 1px solid var(--borda); border-radius: 999px; padding: .3rem 1rem; font-size: .92rem; }
+
+.abordagens { display: grid; grid-template-columns: repeat(2, 1fr); gap: 2rem 3rem; margin-top: 2.5rem; }
+.abordagem { border-left: 2px solid var(--salvia); padding-left: 1.5rem; }
+.abordagem p { margin: 0; }
+
+/* ---------- Locais ---------- */
+.locais { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.25rem; margin-top: 2.5rem; }
+.local { background: var(--branco); border: 1px solid var(--borda); border-radius: var(--raio); padding: 1.75rem; }
+.local__horario { font-size: .92rem; color: var(--texto-claro); }
+
+/* ---------- Contato ---------- */
+.contato { padding: 4.5rem 0; background: #e9eee9; }
+.contato__inner { display: flex; align-items: center; justify-content: space-between; gap: 2rem; flex-wrap: wrap; }
+.contato__inner > div:first-child { max-width: 520px; }
+.contato__inner p { margin: 0; }
+.contato__botoes { display: flex; gap: 1rem; flex-wrap: wrap; }
+
+/* ---------- Rodapé ---------- */
+.rodape { padding: 2.5rem 0; font-size: .9rem; color: var(--texto-claro); text-align: center; }
+.rodape p { margin: 0 0 .4rem; }
+.rodape__nota { font-size: .82rem; max-width: 640px; margin: 0 auto !important; }
+
+/* ---------- WhatsApp flutuante ---------- */
+.whats-flutuante {
+  position: fixed; right: 1.25rem; bottom: 1.25rem; z-index: 20;
+  width: 54px; height: 54px; border-radius: 50%;
+  display: grid; place-items: center;
+  background: var(--salvia-escura);
+  box-shadow: 0 4px 14px rgba(0, 0, 0, .12);
+}
+.whats-flutuante svg { width: 28px; height: 28px; fill: var(--branco); }
+
+/* ---------- Responsivo ---------- */
+@media (max-width: 900px) {
+  .cartoes { grid-template-columns: repeat(2, 1fr); }
+  .locais { grid-template-columns: 1fr; }
+}
+@media (max-width: 720px) {
+  .menu { display: none; }
+  .hero { padding: 3rem 0 2.5rem; }
+  .hero__inner { flex-direction: column; text-align: center; gap: 2rem; }
+  .hero__foto { width: 180px; height: 180px; }
+  .hero__acoes { justify-content: center; }
+  .faixa-contato__inner { grid-template-columns: 1fr; }
+  .faixa-contato__item + .faixa-contato__item { border-left: 0; border-top: 1px solid var(--borda); }
+  .cartoes, .abordagens { grid-template-columns: 1fr; }
+  .secao { padding: 3.5rem 0; }
+  .contato__botoes { width: 100%; flex-direction: column; }
+}
